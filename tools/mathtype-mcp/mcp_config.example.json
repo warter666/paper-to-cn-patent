@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "mathtype-word": {
+      "command": "python",
+      "args": [
+        "tools/mathtype-mcp/server.py",
+        "--stdio"
+      ],
+      "env": {
+        "MATHTYPE_DIR": "C:\\Program Files (x86)\\MathType"
+      }
+    }
+  }
+}

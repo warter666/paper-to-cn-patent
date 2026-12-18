@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# 本地工具与临时目录
+.workbuddy/
+tmp/
+
+# MCP 运行日志
+server.*.log
+server.pid
+
+# 生成的二进制交付件与素材（保留 JSON/TXT/SVG 等可 diff 的源文件）
+*.docx
+*.pdf
+*.png
+*.jpg
+*.jpeg
+*.zip
