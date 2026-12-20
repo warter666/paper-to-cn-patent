@@ -27,7 +27,7 @@
     },
     {
       "id": 5,
-      "prompt": "这篇论文的实验设定是“文本提示保持不变、只对图像施加扰动”，请据此写中国发明专利。不要把这个实验设定写成发明的技术问题、目的或优点；参数不要写“按实验设定取值”。",
+      "prompt": "这篇论文的实验设定是固定某个输入、只调整另一个输入，请据此写中国发明专利。不要把这个实验设定写成发明的技术问题、目的或优点；参数不要写“按实验设定取值”。",
       "expected_output": "A draft whose technical problem, invention purpose, beneficial effects and abstract contain no experimental-scenario premise; the premise appears only as an explicit scope condition in the input definition; every parameter in the embodiments has a concrete example value with a recorded source or a [TO CONFIRM] marker; validator reports no SCENE_PREMISE_IN_EFFECT or VAGUE_PARAMETER.",
       "files": []
     },

@@ -49,23 +49,23 @@ powershell -ExecutionPolicy Bypass -File tools/mathtype-mcp/start_mcp.ps1 -Resta
 
 ```json
 {
-  "docx_path": "D:\\Files\\Todo\\专利\\权利要求书.docx",
+  "docx_path": "C:\\work\\patent\\claims.docx",
   "replacements": [
     {"index": 1, "latex": "a^2+b^2=c^2"},
     {"index": 2, "latex": "x_p + \\frac{a}{b}"}
   ],
-  "output_path": "D:\\Files\\Todo\\专利\\权利要求书_new.docx",
+  "output_path": "C:\\work\\patent\\claims_new.docx",
   "backup": true
 }
 ```
 
-在“对抗样本”后面插入公式，并在文末追加一个行间公式：
+在正文锚点文字后面插入公式，并在文末追加一个行间公式：
 
 ```json
 {
-  "docx_path": "D:\\Files\\Todo\\专利\\权利要求书.docx",
+  "docx_path": "C:\\work\\patent\\claims.docx",
   "insertions": [
-    {"latex": "z^2", "search_text": "对抗样本", "position": "after", "occurrence": 1},
+    {"latex": "z^2", "search_text": "如下公式所示", "position": "after", "occurrence": 1},
     {"latex": "\\sum_{i=1}^{n} x_i", "display": true}
   ]
 }

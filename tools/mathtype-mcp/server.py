@@ -76,7 +76,7 @@ def list_equations(docx_path: str, include_context: bool = True, offset: int = 1
     """列出 Word .docx 中的所有 MathType 公式及其 LaTeX。
 
     Args:
-        docx_path: .docx 文件绝对路径（建议使用原始路径，如 D:\\path\\file.docx）。
+        docx_path: .docx 文件绝对路径（如 C:\\work\\patent\\claims.docx）。
         include_context: 是否返回每个公式所在段落的文字。
         offset: 起始公式编号（1-based，默认 1）。
         limit: 最多返回多少条；0 表示全部。

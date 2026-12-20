@@ -5,11 +5,10 @@
 本仓库派生自 `https://github.com/snipp-zha/Paper-to-patent-Skill`（上游 v2.1.0）。
 自本版起在本目录独立维护，不追踪上游 remote，也不再接受上游目录结构的约束。
 
-与上游的差异：新增 `references/zh-drafting-craft.md`、`references/mathtype-word-formulas.md`、
-`tools/mathtype-mcp/` 与 `CHANGELOG.md`；`SKILL.md`、`manifest.yaml`、
+与上游的差异：新增 `references/zh-drafting-craft.md`、`references/mathtype-word-formulas.md`
+与 `tools/mathtype-mcp/`；`SKILL.md`、`manifest.yaml`、
 `cn-patent-drafting-guide.md`、`patent-figure-guide.md`、`validate_patent_draft.py`、
-`test_validation.py`、`evals.json` 均有修改；`case/cross-modal-prompt-injection/`
-为独立新增的真实案例。
+`test_validation.py`、`evals.json` 均有修改。
 
 ## 2.3.0
 
@@ -39,9 +38,8 @@
 
 ## 2.2.0
 
-来自一次真实的论文转专利改稿：一篇跨模态提示注入论文改写为中文发明专利，
-权项、说明书、交底书、附图之间返工十余轮。本版把其中反复出现的错误固化为
-规则和自动检查。
+来自多轮论文转专利改稿实践：权项、说明书、交底书、附图之间反复返工。本版把
+其中反复出现的错误固化为规则和自动检查。
 
 ### 新增
 
@@ -74,9 +72,9 @@
 
 | 代码 | 级别 | 触发条件 |
 | --- | --- | --- |
-| `SCENE_PREMISE_IN_EFFECT` | ERROR | 技术问题或有益效果出现“文本不变”“仅扰动图像”等实验场景 |
+| `SCENE_PREMISE_IN_EFFECT` | ERROR | 技术问题或有益效果出现将实验条件（固定某输入/仅改变某变量）写成目的或效果 |
 | `VAGUE_PARAMETER` | ERROR | 出现“按实验设定取值”“视实验而定”类占位 |
-| `BANNED_NARRATIVE` | WARNING | 技术问题、效果或摘要出现“攻击者/受害者/用户不知情/更符合实际” |
+| `BANNED_NARRATIVE` | WARNING | 技术问题、效果或摘要出现“更符合实际/彻底解决/完全消除”等宣传式叙述 |
 | `MIXED_STEP_NUMBERING` | WARNING | 权利要求混用 `S1`、`（1）`、`步骤1` 多种编号风格 |
 | `DUPLICATE_DEFINITION` | WARNING | 同一术语被“本发明所称”重复定义 |
 | `UNKNOWN_EQUATION_REF` | ERROR | 正文或附图引用了不存在的式号 |

@@ -154,7 +154,7 @@ class DraftValidationTests(unittest.TestCase):
     def test_scene_premise_in_effect_fails(self):
         draft = valid_draft()
         draft["specification"]["invention_content"]["beneficial_effects"] = [
-            "文本提示保持不变，仅对图像施加扰动，更符合实际攻击场景。"
+            "固定一个输入保持不变，仅调整另一个变量，更符合实际应用场景。"
         ]
         codes = {item.code for item in VALIDATOR.validate(draft)}
         self.assertIn("SCENE_PREMISE_IN_EFFECT", codes)

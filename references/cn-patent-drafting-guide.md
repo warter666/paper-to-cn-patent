@@ -144,7 +144,7 @@ Read `zh-drafting-craft.md` for the full rules and worked examples. The essentia
 - define a term once, at first substantive use, as "本发明所称X，是指……", stating what it is, where it comes from, and what it does in the method chain; keep the general meaning separate from the invention's adopted meaning;
 - use one numbering system across claims, specification, figure nodes, and embodiments; every specification sub-heading is an action phrase, never a noun judgment such as "（1.1）目标数据对由……组成";
 - state both the difference between original and target task and their relationship; define tasks by task semantics, not by wording;
-- never import the paper's experimental scenario ("提示不变、仅扰动图像") into the technical problem, purpose, or beneficial effect; it may appear only as an explicit scope condition where the input is defined;
+- never import the paper's experimental scenario (for example "固定某输入不变、仅调整某变量") into the technical problem, purpose, or beneficial effect; it may appear only as an explicit scope condition where the input is defined;
 - give concrete parameter values with a source, never "按实验设定取值";
 - write a downstream embodiment as "利用实施例1……生成……；利用……训练……" plus one effect-attribution paragraph, without repeating embodiment 1.
 

@@ -12,12 +12,11 @@ SOURCE_ID = re.compile(r"^[PEFC]\d{3,}$")
 PLACEHOLDER = re.compile(r"\[(?:TO CONFIRM|待确认)[^\]]*\]", re.IGNORECASE)
 VAGUE_RESULT = re.compile(r"(技术结果|处理结果|最终结果)")
 SCENE_PREMISE = re.compile(
-    r"(?:文本提示|文本侧|文本)[^。；\n]{0,10}(?:保持不变|不变)"
-    r"|仅(?:对|优化)?图像(?:施加)?扰动"
-    r"|只(?:对|改)图像"
+    r"(?:文本提示|文本侧|文本|输入|图像|模态|变量|参数)[^。；\n]{0,12}(?:保持不变|不变)"
+    r"|(?:仅|只)(?:对|优化|改变|调整|扰动)?(?:图像|文本|一个变量|某一变量|单一变量|某一输入)(?:施加)?(?:扰动|改变|调整)?"
 )
 VAGUE_PARAM = re.compile(r"(?:按|根据|视)实验(?:设定|配置|需要|情况)取值|视实验而定")
-BANNED_NARRATIVE = re.compile(r"(攻击者|受害者|用户不知情|更符合实际)")
+BANNED_NARRATIVE = re.compile(r"(攻击者|受害者|用户不知情|更符合实际|彻底解决|完全消除)")
 DEFINITION = re.compile(r"本发明所称([^，。；,]{1,12}?)(?:，|,)?是指")
 EQUATION_REF = re.compile(r"式\s*[（(]\s*(\d+)\s*[）)]")
 STEP_STYLE_PATTERNS = {
@@ -190,7 +189,7 @@ def validate(data: dict) -> list[Finding]:
             findings,
             "ERROR",
             "SCENE_PREMISE_IN_EFFECT",
-            "技术问题或有益效果中出现论文实验场景（文本不变、仅扰动图像），应改为输入定义处的条件限定。",
+            "技术问题或有益效果中出现论文实验场景（如固定某输入不变、仅调整某变量），应改为输入定义处的条件限定。",
         )
 
     formal_text = "\n".join(
@@ -215,7 +214,7 @@ def validate(data: dict) -> list[Finding]:
             findings,
             "WARNING",
             "BANNED_NARRATIVE",
-            "技术问题、有益效果或摘要出现“攻击者/受害者/用户不知情/更符合实际”类叙述，应改写为中性的输入流转描述。",
+            "技术问题、有益效果或摘要出现“攻击者/受害者/用户不知情/更符合实际/彻底解决”类叙述，应改写为中性的技术描述。",
         )
 
     claim_step_styles = {

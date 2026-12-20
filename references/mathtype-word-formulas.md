@@ -21,7 +21,7 @@
 2. 修改前先确认用户已保存并关闭目标 Word 文档；优先使用 `output_path` 另存副本（`backup=true` 可再生成 `.bak_时间戳` 备份）：
 
    ```json
-   {"docx_path": "D:\\work\\权利要求书.docx", "output_path": "D:\\work\\权利要求书_rev.docx", "backup": true}
+   {"docx_path": "C:\\work\\patent\\claims.docx", "output_path": "C:\\work\\patent\\claims_rev.docx", "backup": true}
    ```
 
 3. 用 `list_equations(docx_path, include_context=true)` 获取每一条公式的：
